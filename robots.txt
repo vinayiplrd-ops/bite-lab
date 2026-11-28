@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vinayiplrd-ops.github.io/bite-lab/sitemap.xml
