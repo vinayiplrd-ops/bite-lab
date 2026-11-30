@@ -1,0 +1,70 @@
+name: Publish BITE LAB and refresh Scopus metrics
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: bite-lab-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Fetch and validate Scopus metrics
+        if: github.event_name != 'push'
+        env:
+          SCOPUS_API_KEY: ${{ secrets.SCOPUS_API_KEY }}
+          SCOPUS_INST_TOKEN: ${{ secrets.SCOPUS_INST_TOKEN }}
+        run: python3 .github/refresh-scopus.py
+
+      - name: Save changed metrics on main
+        if: github.event_name != 'push'
+        run: |
+          if git diff --quiet -- index.html; then
+            exit 0
+          fi
+          git add -- index.html
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Refresh Scopus metrics'
+          git push origin HEAD:refs/heads/main
+
+      - name: Stage the static site
+        run: |
+          mkdir -p "$RUNNER_TEMP/bite-lab-pages"
+          git archive HEAD -- . ':(exclude).github' | tar -x -C "$RUNNER_TEMP/bite-lab-pages"
+        shell: bash
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/bite-lab-pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the website
+        id: deployment
+        uses: actions/deploy-pages@v4
