@@ -96,6 +96,25 @@ header{position:sticky;top:0;z-index:50;background:rgba(2,13,24,.88);backdrop-fi
 <section class="section" id="news"><div class="wrap"><div class="eyebrow">News &amp; Activities</div><h2>Recent research milestones.</h2><div class="news"><article><div class="date">October 2026</div><h3>ICEMPLS–2026</h3><p class="muted">Prof. Vinay Kumar served as Convener of the International Conference on Emerging Innovations in Medicine, Public Health and Life Sciences towards One Health.</p></article><article><div class="date">July 2026</div><h3>Two new patent applications published</h3><p class="muted">Published Indian patent applications covering regenerative hydrogel and silver-nanoparticle nanocomposite hydrogel technologies.</p></article><article><div class="date">2026</div><h3>Research recognition</h3><p class="muted">Institutional awards included Highest Impact Factor, H-index Excellence and Excellence in External Consultancy at Medsignia 2026.</p></article></div></div></section>
 <section class="section" id="contact"><div class="wrap"><div class="contact"><div><div class="eyebrow" style="color:#75ece7">Contact</div><h2>Collaborate With Us</h2><p class="lead">Biomaterials &amp; Tissue Engineering Laboratory (BITE LAB)<br/>Saveetha Medical College &amp; Hospital<br/>Saveetha Institute of Medical and Technical Sciences (SIMATS)<br/>Chennai, Tamil Nadu, India</p></div><div class="contact-box"><strong>Prof. Vinay Kumar, Ph.D.</strong><p>Laboratory Head / Principal Investigator</p><div class="contact-lines"><p><strong>Saveetha email</strong><br/><a href="mailto:vinaykumar.smc@saveetha.com">vinaykumar.smc@saveetha.com</a></p><p><strong>Additional email</strong><br/><a href="mailto:vinayiplrd@gmail.com">vinayiplrd@gmail.com</a></p><p><strong>Institutional website</strong><br/><a href="https://www.saveetha.com/" target="_blank">www.saveetha.com</a></p><p><strong>BITE LAB website</strong><br/><a href="https://vinayiplrd-ops.github.io/bite-lab/" target="_blank">vinayiplrd-ops.github.io/bite-lab/</a></p><p><strong>Search on the web</strong><br/><span class="search-term">BITE LAB Biomaterials &amp; Tissue Engineering Laboratory Prof. Vinay Kumar Saveetha</span></p></div><div class="profile-links"><a href="https://orcid.org/0000-0002-1937-9685" target="_blank">ORCID</a><a href="https://scholar.google.com/citations?hl=en&amp;user=obqoVFkAAAAJ" target="_blank">Google Scholar</a><a href="https://www.linkedin.com/in/vinay-kumar-singh-ph-d-jnu-delhi-fbrs-fisees-fiis-4740b56a/" target="_blank">LinkedIn</a><a href="https://github.com/vinayiplrd-ops" target="_blank">GitHub</a></div></div></div></div></section>
 </main>
-<footer><div class="wrap foot"><div><strong>BITE LAB</strong><br/><span>Biomaterials &amp; Tissue Engineering Laboratory</span></div><div class="footerlinks"><a href="#research">Research</a><a href="#team">Team</a><a href="#publications">Publications</a><a href="#contact">Contact</a></div><small>© 2026 BITE LAB. Academic research website.</small></div></footer>
+<footer><div class="wrap foot"><div><strong>BITE LAB</strong><br/><span>Biomaterials &amp; Tissue Engineering Laboratory</span></div><div class="footerlinks"><a href="#research">Research</a><a href="#team">Team</a><a href="#publications">Publications</a><a href="#contact">Contact</a></div><small>© 2026 BITE LAB. Academic research website.<span id="site-visits" hidden><br/>Total visits <strong></strong></span></small></div></footer>
+<script async src="https://gc.zgo.at/count.js" data-goatcounter="https://bite-lab.goatcounter.com/count"></script>
+<script>
+  (async () => {
+    const counter = document.getElementById('site-visits');
+
+    try {
+      const response = await fetch('https://bite-lab.goatcounter.com/counter/TOTAL.json');
+      if (!response.ok) return;
+
+      const { count } = await response.json();
+      if (typeof count !== 'string' || !count.trim()) return;
+
+      counter.querySelector('strong').textContent = count;
+      counter.hidden = false;
+    } catch {
+      // Keep the footer counter hidden when the statistics service is unavailable.
+    }
+  })();
+</script>
 </body>
 </html>
